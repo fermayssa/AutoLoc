@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -46,6 +47,15 @@ public class ReservationService implements IReservationService {
     }
     @Override
     public List<Reservation> getReservationsApres(LocalDate date) {
-        return reservationRepository.findByDateDebutAfter(date);
+        return reservationRepo.findByDateDebutAfter(date);
+    }
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepo.getReservationsByClient(idClient);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepo.countReservationsByClient();
     }
 }

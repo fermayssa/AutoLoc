@@ -2,6 +2,8 @@ package tn.esprit.autoloc.web.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import java.math.BigDecimal;
@@ -66,37 +68,48 @@ public class VehiculeController {
     // Q1
     @GetMapping("/marque/{marque}")
     public List<Vehicule> getByMarque(@PathVariable String marque) {
-        return vehiculeService.getVehiculesByMarque(marque);
+        return iv.getVehiculesByMarque(marque);
     }
 
     // Q2
     @GetMapping("/categorie/{categorie}")
     public List<Vehicule> getByCategorie(@PathVariable CategorieVehicule categorie) {
-        return vehiculeService.getVehiculesByCategorie(categorie);
+        return iv.getVehiculesByCategorie(categorie);
     }
 
     // Q3
     @GetMapping("/disponibles")
     public List<Vehicule> getDisponibles() {
-        return vehiculeService.getVehiculesDisponibles();
+        return iv.getVehiculesDisponibles();
     }
 
     // Q5
     @GetMapping("/search")
     public List<Vehicule> searchByMarque(@RequestParam String marque) {
-        return vehiculeService.searchVehiculesByMarque(marque);
+        return iv.searchVehiculesByMarque(marque);
     }
 
     // Q8
     @GetMapping("/tarif-superieur")
     public List<Vehicule> getTarifSuperieur(@RequestParam(defaultValue = "100") BigDecimal tarif) {
-        return vehiculeService.getVehiculesTarifSuperieurA(tarif);
+        return iv.getVehiculesTarifSuperieurA(tarif);
     }
 
     // Q11
     @GetMapping("/marque-statut")
     public List<Vehicule> getByMarqueAndStatut(@RequestParam String marque,
                                                @RequestParam StatutVehicule statut) {
-        return vehiculeService.getVehiculesByMarqueEtStatut(marque, statut);
+        return iv.getVehiculesByMarqueEtStatut(marque, statut);
     }
+
+    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable("idAgence") Long idAgence) {
+        return iv.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return iv.countVehiculesByAgence();
+    }
+
 }

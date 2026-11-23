@@ -6,6 +6,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -49,6 +50,15 @@ public class ReservationController {
     @GetMapping("/apres-date")
     public List<Reservation> getApresDate(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        return reservationService.getReservationsApres(date);
+        return ir.getReservationsApres(date);
+    }
+    @GetMapping("/getReservationsByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable("idClient") Long idClient) {
+        return ir.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/countReservationsByClient")
+    public List<Object[]> countReservationsByClient() {
+        return ir.countReservationsByClient();
     }
 }

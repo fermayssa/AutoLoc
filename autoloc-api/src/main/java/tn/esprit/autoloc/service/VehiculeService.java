@@ -5,9 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.domain.Equipement;
-import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.*;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
@@ -101,32 +99,42 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public List<Vehicule> getVehiculesByMarque(String marque) {
-        return vehiculeRepository.findByMarque(marque);
+        return vehiculeRepo.findByMarque(marque);
     }
 
     @Override
     public List<Vehicule> getVehiculesByCategorie(CategorieVehicule categorie) {
-        return vehiculeRepository.findByCategorie(categorie);
+        return vehiculeRepo.findByCategorie(categorie);
     }
 
     @Override
     public List<Vehicule> getVehiculesDisponibles() {
-        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+        return vehiculeRepo.findByStatut(StatutVehicule.DISPONIBLE);
     }
 
     @Override
     public List<Vehicule> searchVehiculesByMarque(String keyword) {
-        return vehiculeRepository.findByMarqueContainingIgnoreCase(keyword);
+        return vehiculeRepo.findByMarqueContainingIgnoreCase(keyword);
     }
 
     @Override
     public List<Vehicule> getVehiculesTarifSuperieurA(BigDecimal tarif) {
-        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+        return vehiculeRepo.findByTarifJournalierGreaterThan(tarif);
     }
 
     @Override
     public List<Vehicule> getVehiculesByMarqueEtStatut(String marque, StatutVehicule statut) {
-        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+        return vehiculeRepo.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepo.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepo.countVehiculesByAgence();
     }
 
 }
