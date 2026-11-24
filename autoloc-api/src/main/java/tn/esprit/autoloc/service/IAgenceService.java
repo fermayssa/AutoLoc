@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.web.dto.AgenceDTO;
 
 import java.util.List;
 
@@ -12,4 +13,7 @@ public interface IAgenceService {
     void removeAgence(Long idAgence);
     List<Agence> addAgences(List<Agence> agences);
     List<Agence> getAgencesByVille(String ville);
+    AgenceDTO getAgenceDto(Long idAgence);
+    List<AgenceDTO> getAllAgencesDto();
+    AgenceDTO addAgenceDto(AgenceDTO dto);
 }

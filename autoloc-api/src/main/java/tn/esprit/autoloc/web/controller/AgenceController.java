@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.web.dto.AgenceDTO;
 
 import java.util.List;
 
@@ -46,6 +47,20 @@ public class AgenceController {
 
     @GetMapping("/ville/{ville}")
     public List<Agence> getByVille(@PathVariable String ville) {
-        return agenceService.getAgencesByVille(ville);
+        return ia.getAgencesByVille(ville);
+    }
+    @GetMapping("/dto/getAgences")
+    public List<AgenceDTO> getAllAgencesDto() {
+        return ia.getAllAgencesDto();
+    }
+
+    @GetMapping("/dto/getAgence/{id}")
+    public AgenceDTO getAgenceDto(@PathVariable("id") Long idAgence) {
+        return ia.getAgenceDto(idAgence);
+    }
+
+    @PostMapping("/dto/addAgence")
+    public AgenceDTO addAgenceDto(@RequestBody AgenceDTO dto) {
+        return ia.addAgenceDto(dto);
     }
 }
