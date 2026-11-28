@@ -8,7 +8,8 @@ import tn.esprit.autoloc.web.dto.AgenceDTO;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
-public class AgenceMapper {
+public interface AgenceMapper {          // ← interface, pas class
+
     // Entité -> DTO (renommage nom -> nomAgence)
     @Mapping(target = "nomAgence", source = "nom")
     AgenceDTO toDto(Agence agence);
