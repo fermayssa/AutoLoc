@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.ClientService;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.web.dto.ClientDTO;
 
 import java.util.List;
 
@@ -46,6 +47,11 @@ public class ClientController {
     @PutMapping("/updateClient")
     public Client updateClient(@RequestBody Client c) {
         return ic.updateClient(c);
+    }
+
+    @GetMapping("/getClientDTO/{id}")
+    public ClientDTO getClientDTO(@PathVariable long id) {
+        return ic.getClient(id);
     }
 
 }

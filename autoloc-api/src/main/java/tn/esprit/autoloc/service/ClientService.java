@@ -3,14 +3,18 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.ClientRepository;
+import tn.esprit.autoloc.web.dto.ClientDTO;
 
 import java.util.List;
 @Service
 @RequiredArgsConstructor
 
+
 public class ClientService implements IClientService{
    final ClientRepository clRepo;
+   final ClientMapper clMapper;
     @Override
     public List<Client> retrieveAllClients() {
         return (List<Client>) clRepo.findAll();
@@ -42,5 +46,13 @@ public class ClientService implements IClientService{
     @Override
     public List<Client> addClients(List<Client> clients) {
         return (List<Client>) clRepo.saveAll(clients);
+    }
+
+    @Override
+    public ClientDTO getClient(Long id) {
+
+        Client c = clRepo.findById(id).orElse(null);
+        return clMapper.toDTO(c);
+
     }
 }

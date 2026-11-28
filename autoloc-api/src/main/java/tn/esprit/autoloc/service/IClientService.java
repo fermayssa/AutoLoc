@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.ClientDTO;
 
 import java.util.List;
 
@@ -12,6 +13,7 @@ public interface IClientService {
     Client retrieveClient(Long idClient);
     void removeClient(Long idClient);
     List<Client> addClients (List<Client> clients);
+    ClientDTO getClient(Long id);
 
 
 }
